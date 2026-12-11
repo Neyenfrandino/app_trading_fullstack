@@ -4,7 +4,6 @@ from pathlib import Path
 
 env_path = Path('.') / '.env'
 load_dotenv(dotenv_path=env_path)
-# print(os.getenv('POSTRGES_DB'))	
 
 
 class Settings:
@@ -15,8 +14,7 @@ class Settings:
     POSTGRES_PASSWORD: str = os.getenv('POSTGRES_PASSWORD')
     POSTGRES_SERVER: str = os.getenv('POSTGRES_SERVER')
     POSTGRES_PORT: str = os.getenv('POSTGRES_PORT')
-
-    DATABASE_URL =  f'postgresql://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_SERVER}:{POSTGRES_PORT}/{POSTGRES_DB}'  
+    DATABASE_URL = os.environ["DATABASE_URL"]
 
 
 
